@@ -26,7 +26,18 @@ public class StudentController {
         return ResponseEntity.ok(studentService.getAllStudent()); //2nd way
     }
 
-
+    @GetMapping("/public")
+    public String publicEndpoint() {
+        return "Public endpoint";
+    }
+    @GetMapping("/teacher")
+    public String teacherEndpoint() {
+        return "Teacher endpoint";
+    }
+    @GetMapping("/admin")
+    public String adminEndpoint() {
+        return "Admin endpoint";
+    }
     @GetMapping("/{id}")
     public ResponseEntity<StudentDto> getStudentById(@PathVariable Long id) {
         return ResponseEntity.ok( studentService.getStudentById(id));
