@@ -43,7 +43,7 @@ public class JwtTokenAuthFilter extends OncePerRequestFilter {
 
             if (Username != null || SecurityContextHolder.getContext().getAuthentication() == null) {
                 final Users user = usersRepository.findByUsername(Username).orElseThrow();
-                UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());//Here Calling the getAuthorities() function Adding Roles into Spring Security.
                 SecurityContextHolder.getContext().setAuthentication(token);
 
             }

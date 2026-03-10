@@ -19,5 +19,4 @@ public class UsersSignUpRequestDto {
     private String email;
     private String password;
 
-
 }

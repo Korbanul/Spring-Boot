@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.time.LocalDateTime;
 
@@ -19,8 +20,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleAuth(UsernameNotFoundException ex, HttpServletRequest request) {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
+    //3
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiError> handleAccessDeniedException(AccessDeniedException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.FORBIDDEN, "Access Denied, You don't have permission", request);
+    }
 
-    // 3. THE SAFETY NET: Handle all unexpected errors
+    // 4. THE SAFETY NET: Handle all unexpected errors
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneral(Exception ex, HttpServletRequest request) {
         // Log the actual error internally so developers can see it
@@ -28,6 +34,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred, "+ex.getMessage(), request);
     }
+
 
     private ResponseEntity<ApiError> buildResponse(HttpStatus status, String message, HttpServletRequest request) {
         ApiError error = ApiError.builder()

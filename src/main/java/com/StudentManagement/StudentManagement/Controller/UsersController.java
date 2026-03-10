@@ -4,6 +4,7 @@ import com.StudentManagement.StudentManagement.Dto.UsersLoginResponseDto;
 import com.StudentManagement.StudentManagement.Dto.UsersSignUpRequestDto;
 import com.StudentManagement.StudentManagement.Dto.UsersSignUpResponseDto;
 import com.StudentManagement.StudentManagement.Security.UsersLoginService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,7 +25,7 @@ public class UsersController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<UsersSignUpResponseDto> SignUp(@RequestBody UsersSignUpRequestDto usersSignupRequestDto){
+    public ResponseEntity<UsersSignUpResponseDto> SignUp(@RequestBody @Valid UsersSignUpRequestDto usersSignupRequestDto){
 
         return ResponseEntity.ok(usersLoginService.SignUp(usersSignupRequestDto));
     }
